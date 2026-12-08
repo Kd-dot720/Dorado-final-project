@@ -1,0 +1,245 @@
+/* Custom CSS: only what Tailwind can't do easily (palette variables, gradients, blobs, shapes, small animations) */
+
+/* ---- YOUR PALETTE: change these colors to match something you love ---- */
+:root {
+  --snow:  #FBF7FF;   /* page background */
+  --ink:   #25193D;   /* text */
+  --grape: #6C3BEA;   /* main accent */
+  --berry: #D63384;   /* second accent */
+  --peach: #FFB48A;   /* warm accent */
+  --mint:  #6FE3C1;   /* fresh accent */
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { background: var(--snow); color: var(--ink); }
+::selection { background: var(--peach); color: var(--ink); }
+
+/* Gradient text and wavy underline */
+.grad-text { background: linear-gradient(90deg, var(--grape), var(--berry)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wavy { text-decoration: underline wavy var(--peach) 4px; text-underline-offset: 10px; }
+
+/* Soft colored blobs behind the hero */
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; z-index: 0; }
+.blob-grape { background: var(--grape); opacity: .3; }
+.blob-peach { background: var(--peach); }
+.blob-mint  { background: var(--mint); opacity: .45; }
+
+/* Floating pill navigation */
+.glass { background: rgba(251, 247, 255, .85); backdrop-filter: blur(10px); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.nav-link { padding: .35rem .8rem; border-radius: 999px; transition: background-color .15s; }
+.nav-link:hover { background: var(--peach); }
+
+/* Keyboard focus */
+a:focus-visible, video:focus-visible { outline: 3px solid var(--grape); outline-offset: 3px; }
+
+/* Buttons */
+.btn { display: inline-block; padding: .8rem 1.5rem; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn-grape { background: var(--grape); color: #fff; }
+.btn-white { background: #fff; color: var(--ink); }
+.btn-peach { background: var(--peach); color: var(--ink); }
+
+/* Profile photo: arch shape with a gradient ring */
+.ring { padding: .6rem; border-radius: 999px 999px 2rem 2rem; background: linear-gradient(160deg, var(--grape), var(--berry), var(--peach)); box-shadow: 8px 8px 0 var(--ink); }
+.arch { overflow: hidden; border-radius: 999px 999px 1.5rem 1.5rem; background: #fff; }
+.sticker { position: absolute; left: -1rem; bottom: 2rem; padding: .5rem 1rem; transform: rotate(-6deg); background: var(--mint); border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); animation: bob 4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: rotate(-6deg) translateY(-8px); } }
+
+/* Cards */
+.card { background: #fff; border: 2px solid var(--ink); border-radius: 1.75rem; box-shadow: 6px 6px 0 var(--ink); }
+.card-grape { box-shadow: 6px 6px 0 var(--grape); }
+.card-berry { box-shadow: 6px 6px 0 var(--berry); }
+.card-mint  { box-shadow: 6px 6px 0 var(--mint); }
+
+/* Video frame */
+.video-frame { overflow: hidden; border: 2px solid var(--ink); border-radius: 1.75rem; background: var(--ink); box-shadow: 8px 8px 0 var(--grape); }
+
+/* Skill chips */
+.chip { display: inline-block; padding: .35rem .9rem; border: 2px solid var(--ink); border-radius: 999px; font-weight: 500; background: #fff; }
+.chip:nth-child(4n+1) { background: #EADFFF; }
+.chip:nth-child(4n+2) { background: #FFD9E6; }
+.chip:nth-child(4n+3) { background: #FFE3CF; }
+.chip:nth-child(4n)   { background: #D3F6EA; }
+
+/* Quick-facts list */
+.facts div { display: flex; gap: 1rem; padding: .7rem 0; border-bottom: 2px dashed #cfc2ea; }
+.facts div:last-child { border-bottom: 0; }
+.facts dt { width: 6.5rem; flex-shrink: 0; font-weight: 700; color: var(--grape); }
+
+/* Contact block */
+.cta { background: linear-gradient(135deg, #5B35D5, #C2255C); color: #fff; border: 2px solid var(--ink); border-radius: 2rem; box-shadow: 8px 8px 0 var(--ink); }
+
+/* The 9 extra slot boxes */
+.slot { position: relative; overflow: hidden; border: 2px dashed var(--ink); border-radius: 1.5rem; background: #fff; transition: transform .2s; }
+.slot:nth-child(2n) { transform: rotate(1deg); }
+.slot:nth-child(2n+1) { transform: rotate(-1deg); }
+.slot:hover { transform: rotate(0) translateY(-4px); }
+.slot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slot .num { position: absolute; top: .6rem; left: .6rem; width: 2rem; height: 2rem; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--peach); font-weight: 700; font-size: .9rem; }
+
+/* Text you still need to write yourself */
+.fill-in { font-style: italic; color: #7a6b95; }
+.cta .fill-in { color: #ffe1ee; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sticker { animation: none; }
+  .btn, .slot, .nav-link { transition: none; }
+}
+
+
+/* =====================================================================
+   EXTRA DESIGN (added): background, decorations, hover effects and
+   scroll animations. All CSS only, no changes needed in the HTML.
+   ===================================================================== */
+
+/* ---- Page background: faint dots ---- */
+body {
+  background-image: radial-gradient(rgba(37, 25, 61, .09) 1.3px, transparent 1.3px);
+  background-size: 24px 24px;
+  scrollbar-color: var(--grape) var(--snow);
+}
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--snow); }
+::-webkit-scrollbar-thumb { background: var(--grape); border: 3px solid var(--snow); border-radius: 999px; }
+
+/* ---- Section headings get a colorful bar underneath ---- */
+main h2::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: .5rem;
+  margin-top: .7rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--grape), var(--berry), var(--peach));
+}
+.cta h2::after { background: var(--peach); }
+
+/* ---- Wavy dividers above some sections ---- */
+#about::before, #skills::before, #projects::before {
+  content: "";
+  display: block;
+  max-width: 72rem;
+  height: 14px;
+  margin: -1rem auto 3rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='14' viewBox='0 0 32 14'%3E%3Cpath d='M0 7 Q8 0 16 7 T32 7' fill='none' stroke='%23FFB48A' stroke-width='3'/%3E%3C/svg%3E") repeat-x;
+  opacity: .9;
+}
+
+/* ---- Hero decorations: a star and a ring ---- */
+main > section:first-child::before,
+main > section:first-child::after { content: ""; position: absolute; z-index: 1; display: none; }
+@media (min-width: 768px) {
+  main > section:first-child::before {
+    display: block; top: 7rem; right: 10%; width: 3.4rem; height: 3.4rem;
+    background: var(--berry);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+  main > section:first-child::after {
+    display: block; bottom: 4rem; left: 5%; width: 4.2rem; height: 4.2rem;
+    border: 7px solid var(--mint); border-radius: 50%;
+  }
+}
+
+/* ---- Profile photo reacts to hover ---- */
+.ring { transition: rotate .3s; }
+.ring:hover { rotate: 2deg; }
+
+/* ---- Buttons: shine sweep on hover ---- */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .6) 50%, transparent 70%);
+  transform: translateX(-130%);
+}
+.btn:hover::after { transform: translateX(130%); transition: transform .6s; }
+
+/* ---- Cards lift on hover ---- */
+.card { transition: transform .2s; }
+.card:hover { transform: translate(-3px, -3px); }
+
+/* ---- Skill chips wiggle on hover ---- */
+.chip { transition: transform .15s; }
+.chip:hover { transform: rotate(-3deg) translateY(-3px); }
+
+/* ---- Project numbers (01, 02, 03) from a CSS counter ---- */
+#projects { counter-reset: proj; }
+#projects article { position: relative; counter-increment: proj; }
+#projects article::before {
+  content: counter(proj, decimal-leading-zero);
+  position: absolute; top: .9rem; left: .9rem; z-index: 2;
+  padding: .15rem .75rem;
+  background: var(--peach); border: 2px solid var(--ink); border-radius: 999px;
+  font-family: "Fraunces", Georgia, serif; font-weight: 800; font-size: 1.05rem;
+}
+
+/* ---- Video frame: "30 sec" tag ---- */
+.video-frame { position: relative; }
+.video-frame::before {
+  content: "30 sec";
+  position: absolute; top: 1rem; left: 1rem; z-index: 2; pointer-events: none;
+  padding: .2rem .85rem;
+  background: var(--peach); border: 2px solid var(--ink); border-radius: 999px;
+  font-weight: 700; font-size: .85rem;
+}
+
+/* ---- Slot boxes: corner tape and a shine on hover ---- */
+.slot::before {
+  content: ""; position: absolute; z-index: 2; top: .7rem; right: -1.8rem;
+  width: 6rem; height: 1.4rem; transform: rotate(35deg);
+  background: rgba(255, 180, 138, .85); border: 1px solid rgba(37, 25, 61, .25);
+}
+.slot::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+  transform: translateX(-130%);
+}
+.slot:hover::after { transform: translateX(130%); transition: transform .7s; }
+.slot { box-shadow: 5px 5px 0 rgba(37, 25, 61, .85); }
+
+/* ---- Contact block: dotted pattern ---- */
+.cta {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, .18) 2px, transparent 2px),
+    linear-gradient(135deg, #5B35D5, #C2255C);
+  background-size: 26px 26px, auto;
+}
+
+/* ---- Footer: pastel stripe ---- */
+footer.bg-white { background: linear-gradient(90deg, #EADFFF, #FFD9E6, #FFE3CF, #D3F6EA); font-weight: 500; }
+
+/* ---- Animations (only for people who don't prefer reduced motion) ---- */
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes rise { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes drop { from { opacity: 0; translate: 0 -24px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes pop  { from { opacity: 0; scale: .85; } to { opacity: 1; scale: 1; } }
+  @keyframes spin { to { rotate: 360deg; } }
+  @keyframes drift { 50% { translate: 0 -14px; } }
+
+  /* Navigation slides in */
+  .glass { animation: drop .6s ease both; }
+
+  /* Hero text appears one piece after another */
+  main > section:first-child .grid > div:first-child > * { animation: rise .7s ease both; }
+  main > section:first-child .grid > div:first-child > :nth-child(1) { animation-delay: .1s; }
+  main > section:first-child .grid > div:first-child > :nth-child(2) { animation-delay: .25s; }
+  main > section:first-child .grid > div:first-child > :nth-child(3) { animation-delay: .4s; }
+  main > section:first-child .grid > div:first-child > :nth-child(4) { animation-delay: .55s; }
+  .ring { animation: pop .8s .3s cubic-bezier(.2, 1.4, .4, 1) both; }
+
+  /* Decorations move gently */
+  main > section:first-child::before { animation: spin 14s linear infinite; }
+  main > section:first-child::after { animation: drift 5s ease-in-out infinite; }
+  .blob-grape { animation: drift 9s ease-in-out infinite; }
+  .blob-peach { animation: drift 11s ease-in-out infinite reverse; }
+
+  /* Cards and photo slots fade up as you scroll to them (supported browsers only) */
+  @supports (animation-timeline: view()) {
+    .card, .video-frame, .slot, .cta {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}

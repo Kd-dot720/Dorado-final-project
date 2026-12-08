@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kent Jearwyne C. Dorado | Portfolio</title>
+  <meta name="description" content="Portfolio of Kent Jearwyne C. Dorado, BSIT student.">
+
+  <!-- Google Fonts: change these to fonts that match your personality -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS through the CDN (required) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Colors come from the variables in css/style.css, so you only change your palette there */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { snow: "var(--snow)", ink: "var(--ink)", grape: "var(--grape)", berry: "var(--berry)", peach: "var(--peach)", mint: "var(--mint)" },
+          fontFamily: {
+            display: ["Fraunces", "Georgia", "serif"],
+            body: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="font-body text-lg antialiased">
+
+  <!-- Floating navigation -->
+  <header class="sticky top-3 z-30 px-3">
+    <nav class="glass mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-3xl px-4 py-2 sm:rounded-full sm:px-6" aria-label="Main">
+      <a href="#top" class="font-display text-xl font-extrabold">Kent D.</a>
+      <ul class="flex flex-wrap gap-x-1 text-base font-medium">
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#video">Video</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+        <li><a class="nav-link" href="#slots">Photos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. HERO: name, one-line intro, 1 profile picture -->
+    <section class="relative -mt-16 overflow-hidden pt-16">
+      <div class="blob blob-grape -left-24 top-10 h-80 w-80"></div>
+      <div class="blob blob-peach -right-16 top-40 h-72 w-72"></div>
+      <div class="blob blob-mint bottom-0 left-1/3 h-64 w-64"></div>
+
+      <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 md:py-24 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <p class="inline-block rounded-full border-2 border-ink bg-mint px-4 py-1 text-base font-bold">BSIT-2A student</p>
+          <h1 class="mt-5 font-display text-5xl font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl">
+            Hi, I'm <span class="grad-text">Kent Jearwyne</span> <span class="wavy">Dorado</span>
+          </h1>
+          <!-- WRITE YOUR OWN one-line introduction here -->
+          <p class="fill-in mt-6 max-w-md text-xl leading-relaxed">Hi, I'm Kent Jearwyne C. Dorado, a BSIT-2A student passionate about web development and design and loves to play games and volleyball.</p>
+          <div class="mt-9 flex flex-wrap gap-4">
+            <a href="#projects" class="btn btn-grape">See my projects</a>
+            <a href="#contact" class="btn btn-white">Say hello</a>
+          </div>
+        </div>
+
+        <!-- Replace images/profile-placeholder.svg with your photo, e.g. images/profile.jpg -->
+        <div class="relative mx-auto w-full max-w-xs lg:max-w-sm">
+          <div class="ring">
+            <div class="arch">
+              <img src="profile.jpg" alt="Profile photo of Kent Jearwyne C. Dorado" class="block aspect-[4/5] w-full object-cover">
+            </div>
+          </div>
+          <span class="sticker">Kent Dorado</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VIDEO INTRODUCTION: a 30-second video about you and your project (delete this section if your teacher says to skip it) -->
+    <section id="video" class="px-5 py-16">
+      <div class="mx-auto max-w-4xl">
+        <h2 class="font-display text-4xl font-extrabold">Meet me in 30 seconds</h2>
+        <div class="video-frame mt-8">
+          <video controls preload="metadata" class="block aspect-video w-full">
+            <source src="Record.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT ME -->
+    <section id="about" class="px-5 py-16">
+      <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div class="card p-8 sm:p-10">
+          <h2 class="font-display text-4xl font-extrabold">About me</h2>
+          <div class="mt-6 max-w-prose space-y-4 leading-relaxed">
+            <!-- WRITE YOUR OWN STORY: where you're from, how you got into tech, what drives you -->
+            <p class="fill-in">Im from Tapaz Capiz</p>
+            <p class="fill-in">I got into tech because I've always been interested in how things work and I love solving problems.</p>
+            <p class="fill-in">What drives me is the challenge of creating something from scratch and seeing it come to life.</p>
+          </div>
+        </div>
+
+        <aside class="card card-grape self-start p-8">
+          <h3 class="font-display text-2xl font-extrabold">Quick facts</h3>
+          <dl class="facts mt-4">
+            <div><dt>Name</dt><dd>Kent Jearwyne C. Dorado</dd></div>
+            <div><dt>Course</dt><dd>BS Information Technology</dd></div>
+            <div><dt>Section</dt><dd>BSIT-2A</dd></div>
+            <div><dt>Hometown</dt><dd class="fill-in">Tapaz Capiz</dd></div>
+            <div><dt>Into lately</dt><dd class="fill-in">Gaming and Volleyball</dd></div>
+            <div><dt>Motto</dt><dd class="fill-in">Nothing Changes if Nothing Changes</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS / TOOLS -->
+    <section id="skills" class="px-5 py-16">
+      <div class="mx-auto max-w-6xl">
+        <h2 class="font-display text-4xl font-extrabold">Skills and tools</h2>
+        <!-- Keep only the tools you actually use, and add your own -->
+        <div class="mt-8 grid gap-8 md:grid-cols-3">
+          <div class="card card-grape p-7">
+            <h3 class="font-display text-2xl font-extrabold">Front-end</h3>
+            <ul class="mt-4 flex flex-wrap gap-2.5">
+              <li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">Tailwind CSS</li><li class="chip">Responsive design</li>
+            </ul>
+          </div>
+          <div class="card card-berry p-7">
+            <h3 class="font-display text-2xl font-extrabold">Database</h3>
+            <ul class="mt-4 flex flex-wrap gap-2.5">
+              <li class="chip">Microsoft Access</li><li class="chip">Database design</li><li class="chip">Normalization</li><li class="chip">Queries</li>
+            </ul>
+          </div>
+          <div class="card card-mint p-7">
+            <h3 class="font-display text-2xl font-extrabold">Other tools</h3>
+            <ul class="mt-4 flex flex-wrap gap-2.5">
+              <li class="chip fill-in">Git and GitHub, Browser DevTools, and Google Fonts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS: at least 3, each with title, description, role, tools, image -->
+    <section id="projects" class="px-5 py-16">
+      <div class="mx-auto max-w-6xl">
+        <h2 class="font-display text-4xl font-extrabold">Projects</h2>
+        <div class="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+
+          <article class="card card-grape overflow-hidden">
+            <img src="DataBase.png" alt="Screenshot of the Library Management System" class="block aspect-video w-full border-b-2 border-ink object-cover">
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-extrabold">Library Management System</h3>
+              <p class="mt-3 text-base leading-relaxed">A Microsoft Access database that tracks books, authors, borrowers, and loans, with queries for all books, borrowing history, and books still out.</p>
+              <p class="mt-4 text-base"><strong>My role:</strong> <span class="fill-in">Designed and implemented the database schema, created queries, and provided user training.</span></p>
+              <p class="mt-1 text-base"><strong>Tools:</strong> Microsoft Access</p>
+            </div>
+          </article>
+
+          <article class="card card-berry overflow-hidden">
+            <img src="Portfolio.png" alt="Screenshot of this portfolio website" class="block aspect-video w-full border-b-2 border-ink object-cover">
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-extrabold">This portfolio website</h3>
+              <p class="mt-3 text-base leading-relaxed">A responsive personal website built from scratch with HTML, Tailwind CSS, and a small custom stylesheet.</p>
+              <p class="mt-4 text-base"><strong>My role:</strong> <span class="fill-in">I planned the layout and sections / wrote my own text / chose the colors, fonts and photos and built the page with HTML, Tailwind CSS and a small custom stylesheet.</span></p>
+              <p class="mt-1 text-base"><strong>Tools:</strong> HTML, Tailwind CSS, CSS</p>
+            </div>
+          </article>
+
+          <article class="card card-mint overflow-hidden">
+            <img src="App.jpg" alt="Screenshot of project 3" class="block aspect-video w-full border-b-2 border-ink object-cover">
+            <div class="p-6">
+              <h3 class="fill-in font-display text-2xl font-extrabold">App</h3>
+              <p class="fill-in mt-3 text-base leading-relaxed">Its a Career Prediction App</p>
+              <p class="mt-4 text-base"><strong>My role:</strong> <span class="fill-in">I did career inputs, Map to career paths, Score the fit, Generate Scenario, and show visually.</span></p>
+              <p class="mt-1 text-base"><strong>Tools:</strong> <span class="fill-in">HTML, CSS, and JavaScript</span></p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact" class="px-5 py-16">
+      <div class="cta mx-auto max-w-6xl p-8 sm:p-14">
+        <h2 class="font-display text-4xl font-extrabold">Contact</h2>
+        <!-- WRITE YOUR OWN short closing line -->
+        <p class="fill-in mt-5 max-w-2xl font-display text-3xl font-semibold italic leading-snug sm:text-4xl">Drop me a message. I reply faster than I finish my projects.</p>
+        <!-- Replace these links with your own email and social links -->
+        <ul class="mt-9 flex flex-wrap gap-4">
+          <li><a class="btn btn-peach" href="mailto:your.email@example.com">Email me</a></li>
+          <li><a class="btn btn-white" href="#">GitHub</a></li>
+          <li><a class="btn btn-white" href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. THE 9 EXTRA SLOT BOXES (at the very end). Save your photos as images/slot-1.jpg ... slot-9.jpg, then change .svg to .jpg below. -->
+    <section id="slots" class="px-5 pb-24 pt-16">
+      <div class="mx-auto max-w-5xl">
+        <h2 class="font-display text-4xl font-extrabold">More of my world</h2>
+        <p class="fill-in mt-3 max-w-prose">3rd Year Exhibition</p>
+
+        <div class="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-7">
+          <figure class="slot aspect-square"><img src="Photo-1.jpg" alt="Photo slot 1"><span class="num">1</span></figure>
+          <figure class="slot aspect-square"><img src="Photo-2.jpg" alt="Photo slot 2"><span class="num">2</span></figure>
+          <figure class="slot aspect-square"><img src="Photo-3.jpg" alt="Photo slot 3"><span class="num">3</span></figure>
+          <figure class="slot aspect-square"><img src="Photo-4.jpg" alt="Photo slot 4"><span class="num">4</span></figure>
+          <figure class="slot aspect-square"><img src="Photo-5.jpg" alt="Photo slot 5"><span class="num">5</span></figure>
+          <figure class="slot aspect-square"><img src="Photo-6.jpg" alt="Photo slot 6"><span class="num">6</span></figure>
+          <figure class="slot aspect-square"><img src="Photo-7.jpg" alt="Photo slot 7"><span class="num">7</span></figure>
+          <figure class="slot aspect-square"><img src="Photo-8.jpg" alt="Photo slot 8"><span class="num">8</span></figure>
+          <figure class="slot aspect-square"><img src="Photo-9.jpg" alt="Photo slot 9"><span class="num">9</span></figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t-2 border-ink bg-white px-5 py-6 text-center text-base">
+    2026 Kent Jearwyne C. Dorado, BSIT-2A
+    Kapuy Nako sir Thank you
+  </footer>
+
+</body>
+</html>
